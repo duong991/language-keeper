@@ -29,9 +29,10 @@ test('reads Japanese full of English technical terms as Japanese', () => {
 });
 
 test('ignores code, paths, links and commit ids', () => {
-  const text = 'Run this:\n```sh\nnpm run build && npm test -- --watch=false\n```\nThen open `src/app.ts`, see https://example.com/docs/setup and C:\\work\\repo\\README.md at 3f9a2c1d.';
+  const text = 'Run this:\n```sh\nnpm run build && npm test -- --watch=false\n```\nThen open `src/app.ts`, see vscode://settings/editor and [the guide](./docs/setup.md) and C:\\work\\repo\\README.md at 3f9a2c1d.';
   const left = prose(text);
-  for (const gone of ['npm', 'src/app.ts', 'example.com', 'README.md', '3f9a2c1d']) assert.ok(!left.includes(gone), gone);
+  for (const gone of ['npm', 'src/app.ts', 'vscode:', 'settings/editor', 'docs/setup', 'README.md', '3f9a2c1d']) assert.ok(!left.includes(gone), gone);
+  assert.ok(left.includes('the guide'));
   const japaneseAroundCode = SAMPLES.ja + '\n```ts\nexport function handleTheRequestAndReturnTheResult(input: string) { return input; }\n```';
   assert.equal(detect(japaneseAroundCode).lang, 'ja');
 });

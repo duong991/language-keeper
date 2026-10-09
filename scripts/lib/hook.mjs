@@ -1,5 +1,5 @@
 // What language-keeper does on each hook event. It works out the language the user writes in
-// (or the one set in the plugin's reply_language option), then:
+// (or the one chosen in the plugin's reply_language option), then:
 // - after a tool returns a lot of text in another language, the drift's usual trigger, it adds
 //   a one-line reminder to keep writing to the user in their language;
 // - when Claude's final reply comes out in another language, it asks Claude to write that

@@ -60,7 +60,7 @@ export function prose(text) {
     .replace(/\]\([^)\s]*\)/g, ']')
     .replace(/\b[a-z][a-z0-9+.-]*:\/\/\S+/gi, ' ')
     .replace(/(^|\s)(?:[A-Za-z]:)?[\\/]?(?:[\w.@~-]+[\\/])+[\w.@~-]*/g, ' ')
-    .replace(/\b[\w-]+\.(?:ts|tsx|js|mjs|cjs|jsx|py|rb|go|rs|java|kt|cs|cpp|c|h|json|ya?ml|toml|md|txt|html|css|sh|ps1|sql|lock|env)\b/gi, ' ')
+    .replace(/\b[\w-]+\.(?:ts|tsx|js|mjs|cjs|jsx|py|rb|go|rs|java|kt|cs|cpp|c|h|json|ya?ml|toml|md|txt|html|css|sh|ps1|sql|lock)\b/gi, ' ')
     .replace(/\b[0-9a-f]{7,40}\b/gi, ' ');
 }
 
@@ -97,7 +97,7 @@ export function detect(text) {
   }
   if (words.length < 4) return { lang: null, strong: false, weight, words: words.length };
   const scores = Object.entries(WORD_SETS)
-    .map(([lang, set]) => [lang, words.reduce((n, w) => n + (set.has(w) ? 1 : 0), 0) / words.length])
+    .map(([lang, vocab]) => [lang, words.reduce((n, w) => n + (vocab.has(w) ? 1 : 0), 0) / words.length])
     .sort((a, b) => b[1] - a[1]);
   const [[best, top], [, second]] = scores;
   if (top < 0.08) return { lang: null, strong: false, weight, words: words.length };
