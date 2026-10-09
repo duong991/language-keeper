@@ -1,0 +1,25 @@
+{
+  "name": "language-keeper",
+  "displayName": "Language Keeper",
+  "version": "1.0.0",
+  "description": "Keeps Claude Code replying in your language. When a tool returns a lot of English (a spec, a subagent report, a code review), Claude is reminded to keep writing in Japanese, Korean, German or whatever language you use; when a final reply still comes out in English, Claude is asked to write it again in your language.",
+  "author": {
+    "name": "Derek Denmark",
+    "url": "https://github.com/derekwden-droid"
+  },
+  "homepage": "https://github.com/derekwden-droid/language-keeper",
+  "repository": "https://github.com/derekwden-droid/language-keeper",
+  "license": "MIT",
+  "keywords": ["language", "i18n", "japanese", "korean", "german", "multilingual", "hooks"],
+  "documentationUrl": "https://github.com/derekwden-droid/language-keeper/blob/main/README.md",
+  "supportUrl": "https://github.com/derekwden-droid/language-keeper/issues",
+  "privacyPolicyUrl": "https://github.com/derekwden-droid/language-keeper/blob/main/PRIVACY.md",
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "The language Claude should write to you in, by its English name (for example Japanese, Korean, German) or two-letter code. Leave it as auto to use the language your own messages are written in.",
+      "default": "auto"
+    }
+  }
+}

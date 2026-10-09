@@ -1,0 +1,19 @@
+{
+  "description": "Keeps Claude replying in the user's language: a one-line reminder after a tool returns a lot of text in another language, and a request to restate a final reply that came out in the wrong language.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/language-keeper.mjs", "--language=${user_config.reply_language}"], "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/language-keeper.mjs", "--language=${user_config.reply_language}"], "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
