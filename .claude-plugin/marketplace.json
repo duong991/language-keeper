@@ -1,0 +1,11 @@
+{
+  "name": "language-keeper-vi",
+  "owner": { "name": "duong991" },
+  "plugins": [
+    {
+      "name": "language-keeper",
+      "source": "./",
+      "description": "language-keeper with Vietnamese support (accented and unaccented)."
+    }
+  ]
+}
