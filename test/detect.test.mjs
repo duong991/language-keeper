@@ -49,3 +49,19 @@ test('turns a configured language into a code', () => {
   }
   for (const value of ['auto', '', 'Klingon', '${user_config.reply_language}', undefined]) assert.equal(languageCode(value), null, String(value));
 });
+
+test('recognises Vietnamese with and without accents', () => {
+  for (const key of ['viAccent', 'viPlain']) {
+    const d = detect(SAMPLES[key]);
+    assert.equal(d.lang, 'vi', key);
+    assert.equal(d.strong, true, key);
+  }
+  assert.equal(detect(SAMPLES.viShortPlain).lang, 'vi');
+  assert.equal(languageCode('Vietnamese'), 'vi');
+  assert.equal(languageCode('vi'), 'vi');
+});
+
+test('does not mistake other Latin languages for Vietnamese', () => {
+  for (const lang of ['de', 'fr', 'es', 'pt', 'it', 'nl']) assert.notEqual(detect(SAMPLES[lang]).lang, 'vi', lang);
+  assert.equal(detect(EN).lang, 'en');
+});

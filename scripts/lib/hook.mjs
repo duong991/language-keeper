@@ -19,6 +19,7 @@ const cp = (...codes) => String.fromCodePoint(...codes);
 const ASKS_FOR_ENGLISH = [
   'english', 'englisch', 'anglais', 'ingles', 'inglese', 'engels', 'angielsk', 'ingilizce', 'engelska',
   'translat', 'bersetz', 'tradu', 'vertaal', 'przetlum', 'cevir', 'oversatt',
+  'tieng anh', 'dich sang', 'dich ra', 'dich giup', 'hay dich', 'phien dich',
   cp(0x82f1, 0x8a9e), cp(0x82f1, 0x6587), cp(0x82f1, 0x8bed), cp(0x7ffb, 0x8a33), cp(0x7ffb, 0x8bd1),
   cp(0xc601, 0xc5b4), cp(0xbc88, 0xc5ed),
   cp(0x0430, 0x043d, 0x0433, 0x043b, 0x0438, 0x0439, 0x0441, 0x043a), cp(0x043f, 0x0435, 0x0440, 0x0435, 0x0432, 0x0435, 0x0434),
@@ -50,7 +51,7 @@ export function userLanguage(input, config) {
   return { lang: joined.lang && joined.strong ? joined.lang : null, last };
 }
 
-const LATIN = new Set(['en', 'de', 'fr', 'es', 'pt', 'it', 'nl', 'pl', 'tr', 'sv']);
+const LATIN = new Set(['en', 'de', 'fr', 'es', 'pt', 'it', 'nl', 'pl', 'tr', 'sv', 'vi']);
 
 // The language a detected text is clearly in when that isn't `target`, or null. Between two
 // Latin-script languages only English counts, so close neighbours such as Spanish and

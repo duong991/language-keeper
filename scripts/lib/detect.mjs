@@ -8,7 +8,7 @@
 export const NAMES = {
   en: 'English', ja: 'Japanese', ko: 'Korean', zh: 'Chinese', ru: 'Russian', el: 'Greek', he: 'Hebrew',
   ar: 'Arabic', th: 'Thai', hi: 'Hindi', de: 'German', fr: 'French', es: 'Spanish', pt: 'Portuguese',
-  it: 'Italian', nl: 'Dutch', pl: 'Polish', tr: 'Turkish', sv: 'Swedish',
+  it: 'Italian', nl: 'Dutch', pl: 'Polish', tr: 'Turkish', sv: 'Swedish', vi: 'Vietnamese',
 };
 
 // Common words, written without accents (text is compared with its accents removed).
@@ -22,6 +22,7 @@ const WORDS = {
   nl: 'de het een en is van dat niet op te met zijn voor er maar ook als aan bij nog wel wat dit deze kan wordt ik je we heb',
   pl: 'i w nie na to jest z sie do ze co jak ale tak czy po o dla od tylko juz sa ten ta jestem bedzie oraz',
   tr: 've bir bu da de ile icin ne gibi daha cok olarak var yok ama sonra kadar olan her mi bunu simdi',
+  vi: 'toi khong cua nhung duoc cac nay voi nhu trong nguoi roi thi dang nen vao lai qua nhieu cung rat minh ban gi sao nao dau day kia lam biet muon xin chao tieng viet la va da doc cho mot de may khi ma',
   sv: 'och att det som en ett ar jag inte med for till den har pa om av men kan var vi du nu ocksa',
 };
 const WORD_SETS = Object.fromEntries(Object.entries(WORDS).map(([k, v]) => [k, new Set(v.split(' '))]));
@@ -44,6 +45,7 @@ const WEIGHT = 3;
 
 function scriptOf(cp) {
   if ((cp >= 0x41 && cp <= 0x5a) || (cp >= 0x61 && cp <= 0x7a) || (cp >= 0xc0 && cp <= 0x24f && cp !== 0xd7 && cp !== 0xf7)) return 'latin';
+  if (cp >= 0x1e00 && cp <= 0x1eff) return 'latin'; // Vietnamese tone-marked letters
   for (const [name, ranges] of SCRIPTS) {
     for (const [a, b] of ranges) if (cp >= a && cp <= b) return name;
   }
@@ -65,7 +67,7 @@ export function prose(text) {
 }
 
 function fold(word) {
-  return word.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  return word.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\u0111/g, 'd');
 }
 
 // Detects the language of a text. Returns { lang, strong, weight, words }:
@@ -96,6 +98,10 @@ export function detect(text) {
     return { lang, strong: w >= 0.6 * weight && w >= 30, weight, words: words.length };
   }
   if (words.length < 4) return { lang: null, strong: false, weight, words: words.length };
+  // Vietnamese is told by its letters, not its words: stripped of accents its words collide with
+  // French, Spanish and Portuguese. ă ơ ư đ and the tone-marked letters are all but unique to it.
+  const viWords = (clean.normalize('NFC').match(/[\p{L}']+/gu) || []).filter((w) => /[ăơưđĂƠƯĐ\u1ea0-\u1ef9]/.test(w)).length;
+  if (viWords / words.length >= 0.25) return { lang: 'vi', strong: words.length >= 8 && viWords / words.length >= 0.35, weight, words: words.length };
   const scores = Object.entries(WORD_SETS)
     .map(([lang, vocab]) => [lang, words.reduce((n, w) => n + (vocab.has(w) ? 1 : 0), 0) / words.length])
     .sort((a, b) => b[1] - a[1]);
@@ -112,7 +118,7 @@ const ALIASES = {
   arabic: 'ar', persian: 'ar', farsi: 'ar', thai: 'th', hindi: 'hi', german: 'de', deutsch: 'de', french: 'fr',
   francais: 'fr', spanish: 'es', espanol: 'es', portuguese: 'pt', portugues: 'pt', italian: 'it', italiano: 'it',
   dutch: 'nl', nederlands: 'nl', polish: 'pl', polski: 'pl', turkish: 'tr', turkce: 'tr', swedish: 'sv', svenska: 'sv',
-  english: 'en',
+  english: 'en', vietnamese: 'vi', 'tieng viet': 'vi',
 };
 export function languageCode(value) {
   if (typeof value !== 'string') return null;

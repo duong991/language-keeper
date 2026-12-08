@@ -120,3 +120,13 @@ test('ignores other events and fails open on bad input', () => {
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /^language-keeper: /);
 });
+
+test('keeps Vietnamese users, accented or not, in Vietnamese', () => {
+  for (const prompt of [SAMPLES.viAccent, SAMPLES.viPlain]) {
+    assert.match(context(run(stop(transcript(prompt), EN_REPLY))), /writes to you in Vietnamese/);
+    assert.equal(run(stop(transcript(prompt), SAMPLES.viAccent)).reply, null);
+    assert.equal(run(stop(transcript(prompt), SAMPLES.viPlain)).reply, null);
+  }
+  assert.match(context(run(stop(transcript(SAMPLES.viPlain), EN_REPLY), ['--language=Vietnamese'])), /writes to you in Vietnamese/);
+  assert.equal(run(stop(transcript(SAMPLES.viPlain, SAMPLES.viTranslate), EN_REPLY)).reply, null);
+});
